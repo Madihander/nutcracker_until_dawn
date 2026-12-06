@@ -16,6 +16,9 @@ var height := 10.0
 
 var _done := false
 
+## Семечка врага: красное свечение и след, чтобы её было видно на паркете.
+const DANGER_COLOR := Color(0.88, 0.28, 0.24)
+
 ## Снаряд Щелкунчика из данных ствола.
 func setup_player(w: WeaponData, dir: Vector2) -> void:
 	velocity = dir * w.projectile_speed
@@ -50,6 +53,49 @@ func _ready() -> void:
 	var sprite := $Sprite2D as Sprite2D
 	sprite.position = Vector2(0, -height)
 	sprite.rotation = velocity.angle()
+	if hostile:
+		_add_danger_fx(sprite)
+
+
+func _add_danger_fx(sprite: Sprite2D) -> void:
+	var glow_tex := GradientTexture2D.new()
+	glow_tex.width = 24
+	glow_tex.height = 24
+	glow_tex.fill = GradientTexture2D.FILL_RADIAL
+	glow_tex.fill_from = Vector2(0.5, 0.5)
+	glow_tex.fill_to = Vector2(1.0, 0.5)
+	var g := Gradient.new()
+	g.set_color(0, Color(DANGER_COLOR, 0.85))
+	g.set_color(1, Color(DANGER_COLOR, 0.0))
+	glow_tex.gradient = g
+	var glow := Sprite2D.new()
+	glow.texture = glow_tex
+	glow.position = sprite.position
+	glow.show_behind_parent = true
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	glow.material = add
+	add_child(glow)
+	move_child(glow, 0)
+	var pulse := glow.create_tween().set_loops()
+	pulse.tween_property(glow, "scale", Vector2.ONE * 1.25, 0.15)
+	pulse.tween_property(glow, "scale", Vector2.ONE * 0.85, 0.15)
+	var trail := CPUParticles2D.new()
+	trail.position = sprite.position
+	trail.local_coords = false
+	trail.amount = 12
+	trail.lifetime = 0.25
+	trail.gravity = Vector2.ZERO
+	trail.initial_velocity_min = 0.0
+	trail.initial_velocity_max = 0.0
+	trail.scale_amount_min = 2.0
+	trail.scale_amount_max = 2.5
+	var fade := Gradient.new()
+	fade.set_color(0, Color(DANGER_COLOR, 0.9))
+	fade.set_color(1, Color(DANGER_COLOR, 0.0))
+	trail.color_ramp = fade
+	add_child(trail)
+	move_child(trail, 0)
 
 
 func _physics_process(delta: float) -> void:

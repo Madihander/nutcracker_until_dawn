@@ -312,6 +312,27 @@ def christmas_props():
 
 
 
+SEED_ROWS = [  # семечка стрелка, смотрит вправо: светлый контур, тёмное тело, полоска
+    "..WWWWW...",
+    ".WDDDDDWW.",
+    "WDLLLLLDDW",
+    "WDDDDDDDDW",
+    ".WDDDDDWW.",
+    "..WWWWW...",
+]
+
+
+def seed():
+    """Семечка мыши-стрелка: тёмная с полоской и светлым контуром, чтобы читалась на паркете."""
+    colors = {"W": (255, 243, 176, 255), "D": (44, 43, 51, 255), "L": (138, 133, 148, 255)}
+    img = Image.new("RGBA", (len(SEED_ROWS[0]), len(SEED_ROWS)), (0, 0, 0, 0))
+    for y, row in enumerate(SEED_ROWS):
+        for x, ch in enumerate(row):
+            if ch in colors:
+                img.putpixel((x, y), colors[ch])
+    return img
+
+
 def coal_icon():
     """Иконка «Карагандинского угля» (пасхалка, магазин): кучка угля с рыжим жаром."""
     path = os.path.join(ROOT, "ui", "icons", "icon_karaganda_coal.png")
@@ -384,7 +405,7 @@ def items():
     save(single(4, 4, lambda d: circle(d, 2, 2, 2, SNOW)), "sprites", "projectiles", "snow_pellet.png")
     save(single(8, 8, lambda d: circle(d, 4, 4, 4, SNOW_D, WHITE)), "sprites", "projectiles", "snow_grenade.png")
     save(strip(4, 4, 4, lambda d, ox, i: circle(d, ox + 2, 2, 2, [RED, YELLOW, GREEN, ICE][i])), "sprites", "projectiles", "dragee_pellet.png")
-    save(single(4, 4, lambda d: d.ellipse((0, 1, 3, 2), fill=DARK, outline=BROWN_L)), "sprites", "projectiles", "seed.png")
+    save(seed(), "sprites", "projectiles", "seed.png")
     save(single(6, 2, lambda d: (d.line((0, 0, 3, 0), fill=BROWN_L), d.rectangle((4, 0, 5, 1), fill=FIRE))), "sprites", "projectiles", "match.png")
     save(strip(12, 12, 2, lambda d, ox, i: (circle(d, ox + 6, 6, 6, STEEL), d.point((ox + 6, 6), fill=RED if i else DARK))), "sprites", "items", "snow_mine.png")
 
