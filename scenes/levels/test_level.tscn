@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_level"]
+[ext_resource type="TileSet" path="res://resources/tiles/tileset.tres" id="2_tiles"]
+[ext_resource type="Script" path="res://scripts/world/snow_grid.gd" id="3_snow"]
+[ext_resource type="PackedScene" path="res://scenes/props/cabinet.tscn" id="4_cabinet"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_player"]
+[ext_resource type="Texture2D" path="res://assets/props/tree.png" id="6_tree"]
+[ext_resource type="PackedScene" path="res://scenes/props/shop_clock.tscn" id="7_clock"]
+[ext_resource type="PackedScene" path="res://scenes/props/fireplace.tscn" id="13_fireplace"]
+[ext_resource type="Texture2D" path="res://assets/props/window.png" id="9_window"]
+[ext_resource type="Texture2D" path="res://assets/props/sofa.png" id="10_sofa"]
+[ext_resource type="Texture2D" path="res://assets/props/mouse_hole.png" id="11_hole"]
+[ext_resource type="Texture2D" path="res://assets/props/table_shadow.png" id="12_table"]
+
+[node name="TestLevel" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Floor" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_tiles")
+collision_enabled = false
+
+[node name="Snow" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_tiles")
+script = ExtResource("3_snow")
+
+[node name="Walls" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2_tiles")
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Window" type="Sprite2D" parent="Props"]
+position = Vector2(872, 8)
+texture = ExtResource("9_window")
+hframes = 3
+
+[node name="Fireplace" parent="Props" instance=ExtResource("13_fireplace")]
+position = Vector2(320, 32)
+rotation = -1.5708
+
+[node name="Tree" type="Sprite2D" parent="Props"]
+position = Vector2(512, 256)
+texture = ExtResource("6_tree")
+hframes = 2
+
+[node name="Sofa" type="Sprite2D" parent="Props"]
+position = Vector2(656, 400)
+texture = ExtResource("10_sofa")
+
+[node name="MouseHole" type="Sprite2D" parent="Props"]
+position = Vector2(664, 424)
+texture = ExtResource("11_hole")
+hframes = 2
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="Cabinet" parent="Entities" instance=ExtResource("4_cabinet")]
+position = Vector2(64, 264)
+
+[node name="ShopClock" parent="Entities" instance=ExtResource("7_clock")]
+position = Vector2(904, 496)
+
+[node name="Player" parent="Entities" instance=ExtResource("5_player")]
+position = Vector2(140, 264)
+
+[node name="TableShadow" type="Sprite2D" parent="."]
+z_index = 5
+position = Vector2(296, 264)
+texture = ExtResource("12_table")
+
+[node name="PlayerStart" type="Marker2D" parent="."]
+position = Vector2(140, 264)
+
+[node name="SpawnWindow" type="Marker2D" parent="." groups=["mouse_spawn", "snow_source"]]
+position = Vector2(872, 40)
+
+[node name="SpawnBurrow" type="Marker2D" parent="." groups=["mouse_spawn"]]
+position = Vector2(664, 424)

@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/fireplace.gd" id="1_fire"]
+[ext_resource type="Texture2D" path="res://assets/props/fireplace.png" id="2_tex"]
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 0.95, 0.69, 1, 0.95, 0.55, 0.19, 0)
+
+[node name="Fireplace" type="Node2D"]
+script = ExtResource("1_fire")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+offset = Vector2(0, -12)
+texture = ExtResource("2_tex")
+hframes = 3
+
+[node name="Sparks" type="CPUParticles2D" parent="."]
+z_index = 4
+amount = 8
+lifetime = 1.2
+emission_shape = 3
+emission_rect_extents = Vector2(8, 8)
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, -20)
+initial_velocity_min = 10.0
+initial_velocity_max = 25.0
+color_ramp = SubResource("Gradient_sparks")

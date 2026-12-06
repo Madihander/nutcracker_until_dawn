@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pickups/slipper.gd" id="1_slip"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/slipper.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_slip"]
+radius = 9.0
+
+[node name="Slipper" type="Area2D"]
+z_index = 2
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_slip")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+hframes = 2
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_slip")

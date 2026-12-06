@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pickups/snow_mine.gd" id="1_mine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items/snow_mine.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mine"]
+radius = 8.0
+
+[node name="SnowMine" type="Area2D"]
+z_index = -1
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("1_mine")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+hframes = 2
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mine")

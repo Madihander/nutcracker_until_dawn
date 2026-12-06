@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/cabinet.gd" id="1_cabinet"]
+[ext_resource type="Texture2D" path="res://assets/props/cabinet.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(46, 30)
+
+[node name="Cabinet" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_cabinet")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+offset = Vector2(0, -39)
+texture = ExtResource("2_tex")
+hframes = 4
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")

@@ -1,0 +1,13 @@
+# Кэш Godot 4 (пересоздаётся при открытии проекта)
+.godot/
+/android/
+*.tmp
+
+# Сборки
+/build/
+/export/
+
+# Только для команды, в репозиторий не идёт
+/docs/
+/art_source/
+/tools/smoke_test.*

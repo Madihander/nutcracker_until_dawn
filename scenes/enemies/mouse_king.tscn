@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/mouse_king.gd" id="1_king"]
+[ext_resource type="Script" path="res://scripts/util/dir_sprite.gd" id="2_dir"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 10.0
+
+[node name="MouseKing" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 65
+motion_mode = 1
+script = ExtResource("1_king")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+offset = Vector2(0, -20)
+script = ExtResource("2_dir")

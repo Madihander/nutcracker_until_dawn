@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://doubcu43etyih"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/living_room.tscn" id="1_level"]
+[ext_resource type="Script" uid="uid://bp00ol1smjpb1" path="res://scripts/world/wave_manager.gd" id="2_waves"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mouse.tscn" id="3_mouse"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rifleman.tscn" id="5_rifle"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mouse_king.tscn" id="6_king"]
+[ext_resource type="Script" uid="uid://cjigxenpodi2e" path="res://scripts/ui/shop_ui.gd" id="7_shop"]
+[ext_resource type="Script" uid="uid://cfnsvsgn5gagc" path="res://scripts/ui/dialogue_box.gd" id="8_dialog"]
+[ext_resource type="Script" uid="uid://cnbbls34tdk5n" path="res://scripts/ui/pause_menu.gd" id="9_pause"]
+[ext_resource type="Script" uid="uid://bwjr23lkiaqre" path="res://scripts/ui/end_screen.gd" id="10_end"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/brute.tscn" id="11_brute"]
+[ext_resource type="Script" path="res://scripts/world/tutorial.gd" id="12_tutorial"]
+
+[node name="Main" type="Node" unique_id=518653004]
+
+[node name="Level" parent="." unique_id=131426469 instance=ExtResource("1_level")]
+position = Vector2(0, 0)
+
+[node name="WaveManager" type="Node" parent="." unique_id=2086229902]
+script = ExtResource("2_waves")
+mouse_scene = ExtResource("3_mouse")
+rifleman_scene = ExtResource("5_rifle")
+brute_scene = ExtResource("11_brute")
+boss_scene = ExtResource("6_king")
+
+[node name="Tutorial" type="Node" parent="."]
+script = ExtResource("12_tutorial")
+
+[node name="HUD" parent="." unique_id=781201285 instance=ExtResource("4_hud")]
+
+[node name="ShopUI" type="CanvasLayer" parent="." unique_id=553568564]
+script = ExtResource("7_shop")
+
+[node name="DialogueBox" type="CanvasLayer" parent="." unique_id=1307322436]
+script = ExtResource("8_dialog")
+
+[node name="EndScreen" type="CanvasLayer" parent="." unique_id=1282195939]
+script = ExtResource("10_end")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=242327092]
+script = ExtResource("9_pause")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://oa5q3tyxf6sw"
+
+[deps]
+
+files=["res://resources/i18n/strings.ru.translation", "res://resources/i18n/strings.en.translation", "res://resources/i18n/strings.kk.translation"]
+
+source_file="res://resources/i18n/strings.csv"
+dest_files=["res://resources/i18n/strings.ru.translation", "res://resources/i18n/strings.en.translation", "res://resources/i18n/strings.kk.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

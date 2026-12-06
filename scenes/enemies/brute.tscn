@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/mouse.gd" id="1_mouse"]
+[ext_resource type="Script" path="res://scripts/util/dir_sprite.gd" id="2_dir"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 7.0
+
+[node name="Brute" type="CharacterBody2D"]
+modulate = Color(0.72, 0.6, 0.62, 1)
+collision_layer = 4
+collision_mask = 65
+motion_mode = 1
+script = ExtResource("1_mouse")
+brute = true
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.4, 1.4)
+offset = Vector2(0, -8)
+script = ExtResource("2_dir")
